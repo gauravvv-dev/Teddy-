@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Teddy's Journey to You 🧸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blush-pink: #FFB6C1;
+            --soft-pink: #FFC9D9;
+            --lavender: #E6E6FA;
+            --cream: #FFF8E7;
+            --warm-brown: #D4A574;
+            --deep-purple: #8B7EA8;
+            --white: #FFFFFF;
+            --shadow: rgba(139, 126, 168, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
+            color: var(--cream);
+        }
+
+        /* Music Control */
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .music-control:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .music-icon {
+            font-size: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Floating Hearts Background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float-up linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section.hidden {
+            display: none;
+        }
+
+        /* Section 1: Opening Scene */
+        #section1 {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 50%, #3d3d5c 100%);
+        }
+
+        .teddy-container {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .teddy {
+            font-size: 150px;
+            animation: teddy-lonely 3s ease-in-out infinite;
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .teddy.happy {
+            animation: teddy-happy 1s ease-in-out;
+            transform: scale(1.2);
+        }
+
+        .teddy.running-away {
+            animation: run-away 1s ease-in-out;
+        }
+
+        @keyframes teddy-lonely {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        @keyframes teddy-happy {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.3) rotate(-15deg); }
+            75% { transform: scale(1.3) rotate(15deg); }
+        }
+
+        @keyframes run-away {
+            0% { transform: translateX(0) scale(1); }
+            50% { transform: translateX(300px) scale(0.5); opacity: 0; }
+            51% { transform: translateX(-300px) scale(0.5); opacity: 0; }
+            100% { transform: translateX(0) scale(1); opacity: 1; }
+        }
+
+        .dialogue {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 30px 40px;
+            max-width: 500px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .typing-text {
+            font-size: 24px;
+            font-family: 'Playfair Display', serif;
+            color: var(--soft-pink);
+            margin-bottom: 15px;
+            line-height: 1.6;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid var(--blush-pink);
+            animation: typing 3s steps(40) forwards, blink 0.7s step-end infinite;
+            max-width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        .button-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Quicksand', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, var(--blush-pink), var(--soft-pink));
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 182, 193, 0.6);
+        }
+
+        .btn-no {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--cream);
+            border: 2px solid var(--lavender);
+        }
+
+        .btn-no:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Section 2: Distance */
+        #section2 {
+            background: linear-gradient(135deg, #2d2d44 0%, #3d3d5c 50%, #4d4d6c 100%);
+        }
+
+        .section-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            margin-bottom: 50px;
+            text-align: center;
+            color: var(--soft-pink);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .distance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 40px;
+        }
+
+        .distance-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.4s ease;
+            animation: scaleIn 0.8s ease-out backwards;
+        }
+
+        .distance-card:nth-child(1) { animation-delay: 0.1s; }
+        .distance-card:nth-child(2) { animation-delay: 0.2s; }
+        .distance-card:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .distance-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(255, 182, 193, 0.3);
+        }
+
+        .card-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .card-label {
+            font-size: 16px;
+            color: var(--lavender);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .card-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--soft-pink);
+            margin-bottom: 10px;
+        }
+
+        .card-subtitle {
+            font-size: 18px;
+            color: var(--cream);
+        }
+
+        .hug-button {
+            padding: 20px 60px;
+            font-size: 24px;
+            background: linear-gradient(135deg, var(--blush-pink), var(--warm-brown));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 40px rgba(255, 182, 193, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hug-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(255, 182, 193, 0.6);
+        }
+
+        .hug-button.sending {
+            animation: sendingHug 2s ease-in-out;
+        }
+
+        @keyframes sendingHug {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .hug-teddy {
+            position: fixed;
+            font-size: 80px;
+            z-index: 999;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .hug-teddy.walking {
+            animation: walkAcross 3s ease-in-out forwards;
+        }
+
+        @keyframes walkAcross {
+            0% {
+                left: -100px;
+                top: 50%;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                left: 110%;
+                top: 50%;
+                opacity: 0;
+            }
+        }
+
+        .hug-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 40px 60px;
+            border-radius: 20px;
+            font-size: 28px;
+            color: var(--deep-purple);
+            font-weight: 700;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .hug-message.show {
+            animation: messageAppear 3s ease-in-out forwards;
+        }
+
+        @keyframes messageAppear {
+            0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            20%, 80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* Section 3: Memories */
+        #section3 {
+            background: linear-gradient(135deg, #3d3d5c 0%, #4d4d6c 50%, #5d5d7c 100%);
+        }
+
+        .teddy-intro {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .teddy-avatar {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .teddy-speech {
+            font-size: 24px;
+            font-family: 'Playfair Display', serif;
+            color: var(--soft-pink);
+            font-style: italic;
+        }
+
+        .memories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .memory-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 40px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .memory-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--blush-pink), var(--lavender));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .memory-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--soft-pink);
+            box-shadow: 0 20px 60px rgba(255, 182, 193, 0.3);
+        }
+
+        .memory-card.locked .lock-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: var(--lavender);
+        }
+
+        .memory-card.unlocked {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--soft-pink);
+        }
+
+        .memory-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--soft-pink);
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .memory-content {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--cream);
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .memory-card.unlocked .memory-content {
+            opacity: 1;
+            max-height: 500px;
+            margin-top: 20px;
+        }
+
+        .unlock-label {
+            font-size: 14px;
+            color: var(--lavender);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Section 4: Map Animation */
+        #section4 {
+            background: linear-gradient(135deg, #4d4d6c 0%, #5d5d7c 50%, #6d6d8c 100%);
+        }
+
+        .map-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            margin-bottom: 40px;
+        }
+
+        .map-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .city-marker {
+            fill: var(--soft-pink);
+            animation: markerPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes markerPulse {
+            0%, 100% { r: 8; opacity: 1; }
+            50% { r: 12; opacity: 0.6; }
+        }
+
+        .connection-line {
+            stroke: var(--blush-pink);
+            stroke-width: 3;
+            fill: none;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawLine 4s ease-in-out forwards;
+            filter: drop-shadow(0 0 10px var(--blush-pink));
+        }
+
+        @keyframes drawLine {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .teddy-traveler {
+            font-size: 40px;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+        }
+
+        .teddy-traveler-group {
+            animation: travelPath 6s ease-in-out infinite;
+        }
+
+        @keyframes travelPath {
+            0% { offset-distance: 0%; }
+            50% { offset-distance: 50%; }
+            100% { offset-distance: 100%; }
+        }
+
+        .map-quote {
+            text-align: center;
+            font-size: 28px;
+            font-family: 'Playfair Display', serif;
+            color: var(--soft-pink);
+            font-style: italic;
+            line-height: 1.6;
+            max-width: 600px;
+        }
+
+        /* Section 5: Final Scene */
+        #section5 {
+            background: linear-gradient(135deg, #5d5d7c 0%, #6d6d8c 50%, #7d7d9c 100%);
+        }
+
+        .final-teddy {
+            font-size: 200px;
+            margin-bottom: 40px;
+            animation: holdingHeart 3s ease-in-out infinite;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.4));
+        }
+
+        @keyframes holdingHeart {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .final-message {
+            text-align: center;
+            font-size: 32px;
+            font-family: 'Playfair Display', serif;
+            color: var(--soft-pink);
+            margin-bottom: 40px;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        .heart-button {
+            padding: 25px 70px;
+            font-size: 26px;
+            background: linear-gradient(135deg, #FF69B4, #FFB6C1);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 20px 50px rgba(255, 105, 180, 0.4);
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10% { transform: scale(1.1); }
+            20% { transform: scale(1); }
+        }
+
+        .heart-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 25px 60px rgba(255, 105, 180, 0.6);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .modal.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 249, 231, 0.95));
+            padding: 60px;
+            border-radius: 30px;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            transform: scale(0.8);
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+        }
+
+        .modal.show .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: var(--deep-purple);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+        }
+
+        .letter-header {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 30px;
+        }
+
+        .letter-content {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            line-height: 1.8;
+            color: var(--deep-purple);
+            text-align: center;
+        }
+
+        .letter-content p {
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            text-align: right;
+            font-size: 28px;
+            margin-top: 40px;
+            font-style: italic;
+            color: var(--blush-pink);
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--blush-pink);
+            position: absolute;
+            animation: confetti-fall 3s linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section-heading {
+                font-size: 36px;
+            }
+
+            .teddy {
+                font-size: 100px;
+            }
+
+            .typing-text {
+                font-size: 18px;
+            }
+
+            .btn {
+                padding: 12px 30px;
+                font-size: 16px;
+            }
+
+            .distance-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card-value {
+                font-size: 28px;
+            }
+
+            .countdown-value {
+                font-size: 36px;
+            }
+
+            .hug-button {
+                padding: 15px 40px;
+                font-size: 20px;
+            }
+
+            .memories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .final-teddy {
+                font-size: 120px;
+            }
+
+            .final-message {
+                font-size: 24px;
+            }
+
+            .heart-button {
+                padding: 20px 50px;
+                font-size: 20px;
+            }
+
+            .modal-content {
+                padding: 40px 30px;
+                margin: 20px;
+            }
+
+            .letter-content {
+                font-size: 16px;
+            }
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+            color: var(--soft-pink);
+            animation: bounce-down 2s ease-in-out infinite;
+            z-index: 100;
+            cursor: pointer;
+        }
+
+        @keyframes bounce-down {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, 10px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Music Control -->
+    <div class="music-control" id="musicControl">
+        <span class="music-icon" id="musicIcon">🎵</span>
+        <span id="musicText">Play Music</span>
+    </div>
+
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Section 1: Opening Scene -->
+    <section id="section1" class="active">
+        <div class="teddy-container">
+            <div class="teddy" id="teddy">🧸</div>
+        </div>
+        <div class="dialogue">
+            <div class="typing-text" id="dialogue1" style="white-space: normal; border: none; animation: fadeIn 1s ease-out;">Hi… I've been waiting for someone special.</div>
+            <div class="typing-text" id="dialogue2" style="white-space: normal; border: none; opacity: 0; animation: fadeIn 1s ease-out 3s forwards;">Will you adopt me?</div>
+        </div>
+        <div class="button-group" id="buttonGroup" style="opacity: 0; animation: fadeIn 1s ease-out 6s forwards;">
+            <button class="btn btn-yes" id="btnYes">💖 Yes, Adopt!</button>
+            <button class="btn btn-no" id="btnNo">😢 No</button>
+        </div>
+        <div class="scroll-indicator" id="scrollIndicator1" style="display: none;">⬇️</div>
+    </section>
+
+    <!-- Section 2: Distance -->
+    <section id="section2">
+        <h1 class="section-heading">Even if we are far…</h1>
+        <div class="distance-grid">
+            <div class="distance-card">
+                <div class="card-icon">📍</div>
+                <div class="card-label">Distance Between Us</div>
+                <div class="card-value" id="distanceValue">Calculating...</div>
+                <div class="card-subtitle">kilometers apart</div>
+            </div>
+            <div class="distance-card">
+                <div class="card-icon">💞</div>
+                <div class="card-label">Emotional Distance</div>
+                <div class="card-value">0 km</div>
+                <div class="card-subtitle">Forever close in heart</div>
+            </div>
+        </div>
+        <button class="hug-button" id="hugButton">🫂 Send Virtual Hug</button>
+        <div class="hug-teddy" id="hugTeddy">🧸</div>
+        <div class="hug-message" id="hugMessage">Hug delivered successfully 💖</div>
+        <div class="scroll-indicator" id="scrollIndicator2" style="display: none;">⬇️</div>
+    </section>
+
+    <!-- Section 3: Memories -->
+    <section id="section3">
+        <h1 class="section-heading">Every Hug Carries a Memory</h1>
+        <div class="teddy-intro">
+            <div class="teddy-avatar">🧸</div>
+            <div class="teddy-speech">"Let me show you what makes us special…"</div>
+        </div>
+        <div class="memories-grid">
+            <div class="memory-card locked" data-memory="1">
+                <div class="lock-icon">🔒</div>
+                <div class="memory-title">First Chat</div>
+                <div class="unlock-label">Click to unlock</div>
+                <div class="memory-content">
+                    Remember when we first started talking and I requested you to please do my project? Those nervous butterflies, the excitement of getting to know each other. Every message felt like unwrapping a gift. From that very first "Hi" to late-night conversations that lasted until dawn, I knew you were special. 💬✨
+                </div>
+            </div>
+            <div class="memory-card locked" data-memory="2">
+                <div class="lock-icon">🔒</div>
+                <div class="memory-title">First Fight</div>
+                <div class="unlock-label">Click to unlock</div>
+                <div class="memory-content">
+                    Even our 'ldai' brought us closer. That moment when we realized that fighting meant we cared enough to work through things. We learned that love isn't about never arguing—it's about always choosing to understand, forgive, and grow together and also sorry if I hurted you. 💔➡️💝
+                </div>
+            </div>
+            <div class="memory-card locked" data-memory="3">
+                <div class="lock-icon">🔒</div>
+                <div class="memory-title">First 'I Love You'</div>
+                <div class="unlock-label">Click to unlock</div>
+                <div class="memory-content">
+                    Three words that changed everything. My heart was racing, palms sweaty, but I knew I had to say it and I still remember it was the month of October and that whole week was so special. And when you said it back, time stood still. That moment is etched in my heart forever, a treasure I carry with me always. 💕🌟
+                </div>
+            </div>
+            <div class="memory-card locked" data-memory="4">
+                <div class="lock-icon">🔒</div>
+                <div class="memory-title">Our Next Meeting</div>
+                <div class="unlock-label">Click to unlock</div>
+                <div class="memory-content">
+                    The countdown may be long, but every second brings us closer to that magical moment when I can finally hold you. No more screens between us, just you and me, making up for all the virtual hugs with real ones. I'm already planning all the ways to make you smile and to make you feel special, I hope you like this one and I have made you smile a lil bit. 🤗🎉
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator" id="scrollIndicator3" style="display: none;">⬇️</div>
+    </section>
+
+    <!-- Section 4: Map Animation -->
+    <section id="section4">
+        <h1 class="section-heading">The Journey Between Us</h1>
+        <div class="map-container">
+            <svg class="map-svg" viewBox="0 0 800 400">
+                <defs>
+                    <path id="travelPath" d="M 150,200 Q 400,100 650,200" />
+                </defs>
+                
+                <!-- Connection Line -->
+                <path class="connection-line" d="M 150,200 Q 400,100 650,200" />
+                
+                <!-- City Markers -->
+                <circle class="city-marker" cx="150" cy="200" r="8" />
+                <text x="150" y="240" text-anchor="middle" fill="var(--soft-pink)" font-size="20" font-weight="600">Prayagraj</text>
+                
+                <circle class="city-marker" cx="650" cy="200" r="8" />
+                <text x="650" y="240" text-anchor="middle" fill="var(--soft-pink)" font-size="20" font-weight="600">Noida</text>
+                
+                <!-- Traveling Teddy -->
+                <g class="teddy-traveler-group">
+                    <text class="teddy-traveler" font-size="40">
+                        <textPath href="#travelPath" startOffset="0%">
+                            🧸
+                            <animate attributeName="startOffset" from="0%" to="100%" dur="6s" repeatCount="indefinite" />
+                        </textPath>
+                    </text>
+                </g>
+            </svg>
+        </div>
+        <div class="map-quote">
+            "Distance is just a journey my teddy is willing to walk."
+        </div>
+        <div class="scroll-indicator" id="scrollIndicator4" style="display: none;">⬇️</div>
+    </section>
+
+    <!-- Section 5: Final Scene -->
+    <section id="section5">
+        <div class="final-teddy">🧸💝</div>
+        <div class="final-message">
+            Until I can hug you in real life…<br>
+            Let this teddy hug you every time you miss me.
+        </div>
+        <button class="heart-button" id="heartButton">💌 Open My Heart</button>
+    </section>
+
+    <!-- Modal for Letter -->
+    <div class="modal" id="letterModal">
+        <div class="modal-content">
+            <span class="modal-close" id="modalClose">×</span>
+            <div class="letter-header">💖</div>
+            <div class="letter-content">
+                <p><strong>My Dearest Love,</strong></p>
+                <p>
+                    Every kilometer between us is a testament to how much I love you. Distance has only made my heart grow fonder, and every moment apart reminds me why you're worth the wait from 3 years from school to now college
+                </p>
+                <p>
+                    This teddy carries all my love, all my warmth, and all the hugs I wish I could give you right now and kissy you on your lips. Whenever you feel lonely, just hold it close and remember—I'm always with you in spirit, counting down the days until I can hold you for real, and also when you are feeling low and not feeling good.
+                </p>
+                <p>
+                    You are my sunshine on cloudy days, my calm in the storm, and my forever home. No matter how many miles separate us, my love bridges every gap and I always find a way to get close to my hottie,my love, my everything.
+                </p>
+                <p>
+                    Happy Teddy Day, my love. You mean the world to me my baby🌍💕
+                </p>
+                <div class="signature">Forever Yours,<br>Your Kiddo 💝</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Element (placeholder - you can add actual audio file) -->
+    <audio id="bgMusic" loop>
+        <!-- Add your romantic music file here -->
+        <!-- <source src="romantic-music.mp3" type="audio/mpeg"> -->
+    </audio>
+
+    <script>
+        // Configuration
+        const CONFIG = {
+            city1: { name: "Prayagraj", lat: 25.4358, lon: 81.8463 },
+            city2: { name: "Noida", lat: 28.5355, lon: 77.3910 },
+        };
+
+        // Initialize
+        let currentSection = 1;
+        const totalSections = 5;
+        let musicPlaying = false;
+
+        // Create floating hearts
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsContainer');
+            const heartEmojis = ['💖', '💕', '💗', '💓', '💝', '❤️'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+                container.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 8000);
+            }, 800);
+        }
+
+        // Calculate distance between two coordinates
+        function calculateDistance(lat1, lon1, lat2, lon2) {
+            const R = 6371; // Earth's radius in km
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                     Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                     Math.sin(dLon/2) * Math.sin(dLon/2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            return Math.round(R * c);
+        }
+
+        // Update distance display
+        function updateDistance() {
+            const distance = calculateDistance(
+                CONFIG.city1.lat, CONFIG.city1.lon,
+                CONFIG.city2.lat, CONFIG.city2.lon
+            );
+            document.getElementById('distanceValue').textContent = distance.toLocaleString();
+        }
+
+        // Section 1: Adopt Teddy
+        document.getElementById('btnYes').addEventListener('click', () => {
+            const teddy = document.getElementById('teddy');
+            teddy.classList.add('happy');
+            
+            setTimeout(() => {
+                navigateToSection(2);
+            }, 1500);
+        });
+
+        document.getElementById('btnNo').addEventListener('click', () => {
+            const teddy = document.getElementById('teddy');
+            teddy.classList.add('running-away');
+            
+            setTimeout(() => {
+                teddy.classList.remove('running-away');
+            }, 1000);
+        });
+
+        // Section 2: Virtual Hug
+        document.getElementById('hugButton').addEventListener('click', function() {
+            this.classList.add('sending');
+            const hugTeddy = document.getElementById('hugTeddy');
+            const hugMessage = document.getElementById('hugMessage');
+            
+            hugTeddy.classList.add('walking');
+            
+            setTimeout(() => {
+                // Vibration if supported
+                if (navigator.vibrate) {
+                    navigator.vibrate(200);
+                }
+                
+                // Create heart burst
+                for (let i = 0; i < 30; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.textContent = '💖';
+                        heart.style.position = 'fixed';
+                        heart.style.left = '50%';
+                        heart.style.top = '50%';
+                        heart.style.fontSize = '30px';
+                        heart.style.zIndex = '1001';
+                        heart.style.pointerEvents = 'none';
+                        document.body.appendChild(heart);
+                        
+                        const angle = (Math.PI * 2 * i) / 30;
+                        const velocity = 200 + Math.random() * 100;
+                        const duration = 1000 + Math.random() * 500;
+                        
+                        heart.animate([
+                            { transform: 'translate(-50%, -50%) scale(0)', opacity: 1 },
+                            { transform: `translate(calc(-50% + ${Math.cos(angle) * velocity}px), calc(-50% + ${Math.sin(angle) * velocity}px)) scale(1)`, opacity: 0 }
+                        ], {
+                            duration: duration,
+                            easing: 'ease-out'
+                        }).onfinish = () => heart.remove();
+                    }, i * 20);
+                }
+                
+                hugMessage.classList.add('show');
+                setTimeout(() => hugMessage.classList.remove('show'), 3000);
+            }, 1500);
+            
+            setTimeout(() => {
+                this.classList.remove('sending');
+                hugTeddy.classList.remove('walking');
+            }, 3000);
+        });
+
+        // Section 3: Memory Cards
+        document.querySelectorAll('.memory-card.locked').forEach(card => {
+            card.addEventListener('click', function() {
+                if (this.classList.contains('locked')) {
+                    this.classList.remove('locked');
+                    this.classList.add('unlocked');
+                    
+                    // Create unlock animation
+                    for (let i = 0; i < 15; i++) {
+                        setTimeout(() => {
+                            const sparkle = document.createElement('div');
+                            sparkle.textContent = '✨';
+                            sparkle.style.position = 'absolute';
+                            sparkle.style.left = '50%';
+                            sparkle.style.top = '20%';
+                            sparkle.style.fontSize = '20px';
+                            sparkle.style.pointerEvents = 'none';
+                            this.appendChild(sparkle);
+                            
+                            const angle = (Math.PI * 2 * i) / 15;
+                            sparkle.animate([
+                                { transform: 'translate(-50%, -50%) scale(0)', opacity: 1 },
+                                { transform: `translate(calc(-50% + ${Math.cos(angle) * 80}px), calc(-50% + ${Math.sin(angle) * 80}px)) scale(1)`, opacity: 0 }
+                            ], {
+                                duration: 800,
+                                easing: 'ease-out'
+                            }).onfinish = () => sparkle.remove();
+                        }, i * 30);
+                    }
+                }
+            });
+        });
+
+        // Section 5: Heart Button & Modal
+        document.getElementById('heartButton').addEventListener('click', () => {
+            document.getElementById('letterModal').classList.add('show');
+            createConfetti();
+        });
+
+        document.getElementById('modalClose').addEventListener('click', () => {
+            document.getElementById('letterModal').classList.remove('show');
+        });
+
+        document.getElementById('letterModal').addEventListener('click', (e) => {
+            if (e.target.id === 'letterModal') {
+                document.getElementById('letterModal').classList.remove('show');
+            }
+        });
+
+        // Confetti animation
+        function createConfetti() {
+            const colors = ['#FFB6C1', '#FFC9D9', '#E6E6FA', '#D4A574'];
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = Math.random() * 10 + 5 + 'px';
+                    confetti.style.height = confetti.style.width;
+                    confetti.style.borderRadius = '50%';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        // Music control
+        document.getElementById('musicControl').addEventListener('click', () => {
+            const music = document.getElementById('bgMusic');
+            const icon = document.getElementById('musicIcon');
+            const text = document.getElementById('musicText');
+            
+            if (!musicPlaying) {
+                music.play().catch(e => console.log('Audio play failed:', e));
+                icon.textContent = '🎵';
+                text.textContent = 'Pause Music';
+                musicPlaying = true;
+            } else {
+                music.pause();
+                icon.textContent = '🔇';
+                text.textContent = 'Play Music';
+                musicPlaying = false;
+            }
+        });
+
+        // Section navigation
+        function navigateToSection(sectionNum) {
+            // Hide current section
+            document.getElementById(`section${currentSection}`).classList.remove('active');
+            document.getElementById(`section${currentSection}`).classList.add('hidden');
+            
+            // Show new section
+            currentSection = sectionNum;
+            const nextSection = document.getElementById(`section${currentSection}`);
+            nextSection.classList.remove('hidden');
+            setTimeout(() => {
+                nextSection.classList.add('active');
+                
+                // Show scroll indicator if not last section
+                if (currentSection < totalSections) {
+                    const indicator = document.getElementById(`scrollIndicator${currentSection}`);
+                    if (indicator) {
+                        indicator.style.display = 'block';
+                    }
+                }
+            }, 50);
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Scroll indicators
+        document.querySelectorAll('.scroll-indicator').forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                navigateToSection(index + 2); // +2 because indicators start at section 1 but navigate to section 2
+            });
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' && currentSection < totalSections) {
+                navigateToSection(currentSection + 1);
+            } else if (e.key === 'ArrowUp' && currentSection > 1) {
+                navigateToSection(currentSection - 1);
+            }
+        });
+
+        // Initialize
+        createFloatingHearts();
+        updateDistance();
+
+        // Show scroll indicator after dialogue animation
+        setTimeout(() => {
+            document.getElementById('scrollIndicator1').style.display = 'block';
+        }, 7000);
+    </script>
+</body>
+</html>
